@@ -1857,16 +1857,29 @@ class MuseServer {
     }
 
     if (req.method === "GET" && pathname.startsWith("/assets/")) {
-      const assetsRoot = path.resolve(this.desktopDir, "assets");
       const relAsset = decodeURIComponent(pathname.slice("/assets/".length)).replace(/^[/\\]+/, "");
-      const candidatePath = path.resolve(assetsRoot, relAsset);
-      const assetPath =
-        candidatePath.startsWith(assetsRoot + path.sep) &&
-        fs.existsSync(candidatePath) &&
-        fs.statSync(candidatePath).isFile()
-          ? candidatePath
-          : path.join(assetsRoot, path.basename(pathname));
-      if (fs.existsSync(assetPath) && fs.statSync(assetPath).isFile()) {
+      const candidateRoots = [
+        path.resolve(this.rootDir, "assets"),
+        path.resolve(this.desktopDir, "assets"),
+      ];
+      let assetPath = "";
+      for (const assetsRoot of candidateRoots) {
+        const candidatePath = path.resolve(assetsRoot, relAsset);
+        if (
+          candidatePath.startsWith(assetsRoot + path.sep) &&
+          fs.existsSync(candidatePath) &&
+          fs.statSync(candidatePath).isFile()
+        ) {
+          assetPath = candidatePath;
+          break;
+        }
+        const fallbackPath = path.join(assetsRoot, path.basename(pathname));
+        if (fs.existsSync(fallbackPath) && fs.statSync(fallbackPath).isFile()) {
+          assetPath = fallbackPath;
+          break;
+        }
+      }
+      if (assetPath) {
         const ext = path.extname(assetPath).toLowerCase();
         res.writeHead(200, {
           "Content-Type": MIME_TYPES[ext] || "application/octet-stream",

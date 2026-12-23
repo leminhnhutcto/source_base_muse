@@ -39,6 +39,12 @@ export default defineConfig(({ command }) => {
       emptyOutDir: true,
       sourcemap: false,
       target: "es2022",
+      rollupOptions: {
+        onwarn(warning, warn) {
+          if (warning.code === "SOURCEMAP_ERROR") return;
+          warn(warning);
+        },
+      },
     },
   };
 });

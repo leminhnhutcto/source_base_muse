@@ -1678,7 +1678,7 @@ class MuseEngine {
 
     const waitForCdp = async (maxTicks = 55) => {
       for (let i = 0; i < maxTicks; i += 1) {
-        await new Promise((r) => setTimeout(r, 220));
+        await new Promise((r) => setTimeout(r, 120));
         if (await this.isChromeAlive(port)) {
           this._activeChromeProxyByPort.set(port, desiredSig);
           this._activeChromeHeadlessByPort.set(port, wantHeadless);
@@ -2983,9 +2983,14 @@ public class EmbongWin32Hide {
       parseProxyInput(effectiveLoginProxy);
     }
 
-    // First, sync port 9225 if it already has an active session so Account #1 is never lost
+    // First, sync port 9225 if it already has an active session so Account #1 is never lost.
+    // When forceNewProfile is true (opening a brand-new login window), run this in background so Chrome launches immediately.
     if (!existingAcc && !this.pendingLoginPorts.has(this.cdpPort)) {
-      await this._syncSinglePortSession(this.cdpPort, { force: true }).catch(() => null);
+      if (forceNewProfile) {
+        this._syncSinglePortSession(this.cdpPort, { force: true }).catch(() => null);
+      } else {
+        await this._syncSinglePortSession(this.cdpPort, { force: true }).catch(() => null);
+      }
     }
 
     let targetPort = this.cdpPort;
@@ -3029,20 +3034,32 @@ public class EmbongWin32Hide {
     try {
       const loginEffProxy = this._getEffectiveProxyForPort(targetPort, existingAcc);
       if (loginEffProxy.toUpperCase() === AUTO_PROXY_TOKEN && this.freeProxyPool) {
-        const preVerified = await this.freeProxyPool
-          .ensureVerifiedLiveProxyForPort(targetPort, { maxAgeMs: 25000 })
-          .catch(() => null);
-        if (!preVerified && this.freeProxyPool.getLiveItems().length === 0) {
-          this.log(
-            `[🛡️ Mở Chrome Login] Hiện chưa có kênh Proxy US/CA nào phản hồi LIVE — tạm mở bằng mạng gốc để bạn đăng nhập không bị kẹt trang!`,
-            "warn"
-          );
-          this._pendingLoginProxyByPort.set(targetPort, "DIRECT");
+        // Fast path: if the pool already has verified LIVE proxies, assign one immediately (0ms) instead of blocking Chrome launch for 2-4s!
+        const liveItems = this.freeProxyPool.getLiveItems();
+        if (liveItems.length > 0) {
+          await this.freeProxyPool
+            .rotatePort(targetPort, { verifyLive: false })
+            .catch(() => null);
+        } else {
+          const preVerified = await this.freeProxyPool
+            .ensureVerifiedLiveProxyForPort(targetPort, { maxAgeMs: 25000 })
+            .catch(() => null);
+          if (!preVerified && this.freeProxyPool.getLiveItems().length === 0) {
+            this.log(
+              `[🛡️ Mở Chrome Login] Hiện chưa có kênh Proxy US/CA nào phản hồi LIVE — tạm mở bằng mạng gốc để bạn đăng nhập không bị kẹt trang!`,
+              "warn"
+            );
+            this._pendingLoginProxyByPort.set(targetPort, "DIRECT");
+          }
         }
       }
       await this.ensureChrome(true, targetPort, gridSlot);
-      await this._setChromeWin32Visibility(true, targetPort);
-      await this._bringPortWindowsToForegroundWin32([targetPort]);
+      // Chrome was already launched visible by ensureChrome(true, ...); run Win32 foreground helper non-blocking so CDP connects immediately
+      if (process.platform === "win32") {
+        this._setChromeWin32Visibility(true, targetPort)
+          .then(() => this._bringPortWindowsToForegroundWin32([targetPort]))
+          .catch(() => {});
+      }
 
       let pageTarget = null;
       for (let findTry = 0; findTry < 10; findTry += 1) {
