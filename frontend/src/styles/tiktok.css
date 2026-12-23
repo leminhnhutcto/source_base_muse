@@ -9,19 +9,19 @@
   --tt-line: var(--border);
   --tt-line-strong: var(--border-strong);
   --tt-muted: var(--text-muted);
-  --tt-accent: #10b981;
-  --tt-accent-strong: #059669;
-  --tt-accent-soft: rgba(16, 185, 129, 0.14);
+  --tt-accent: var(--accent);
+  --tt-accent-strong: var(--accent-strong);
+  --tt-accent-soft: var(--accent-soft);
 }
 
 [data-theme="dark"] .tiktok-view-root {
-  --tt-accent: #10b981;
-  --tt-accent-strong: #34d399;
-  --tt-accent-soft: rgba(16, 185, 129, 0.16);
+  --tt-accent: var(--accent);
+  --tt-accent-strong: var(--accent-strong);
+  --tt-accent-soft: var(--accent-soft);
 }
 
 .tiktok-view-root input[type="checkbox"] {
-  accent-color: #10b981;
+  accent-color: var(--accent);
   width: auto;
   cursor: pointer;
 }
@@ -72,14 +72,14 @@
 }
 
 .tiktok-view-root .btn-primary {
-  background: linear-gradient(135deg, #10b981 0%, #059669 100%);
-  border-color: #059669;
+  background: var(--accent-gradient);
+  border-color: var(--accent-hover);
   color: #ffffff;
 }
 
 .tiktok-view-root .btn-primary:hover:not(:disabled) {
-  background: linear-gradient(135deg, #059669 0%, #047857 100%);
-  border-color: #047857;
+  background: var(--accent-hover);
+  border-color: var(--accent-hover);
 }
 
 .tiktok-view-root .btn-soft {
@@ -108,7 +108,7 @@
 }
 
 .tiktok-view-root .btn-glow-run {
-  box-shadow: 0 3px 12px rgba(16, 185, 129, 0.34);
+  box-shadow: var(--accent-glow);
 }
 
 .tiktok-view-root .select-compact,

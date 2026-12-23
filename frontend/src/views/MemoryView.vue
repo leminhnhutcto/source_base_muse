@@ -658,16 +658,16 @@ onMounted(() => {
 }
 
 .btn-glow-run {
-  background: linear-gradient(135deg, #10b981, #059669);
-  border-color: #059669;
+  background: var(--accent-gradient);
+  border-color: var(--accent-hover);
   color: #ffffff;
-  box-shadow: 0 4px 14px rgba(16, 185, 129, 0.28);
+  box-shadow: var(--accent-glow);
   transition: transform 0.16s ease, box-shadow 0.16s ease, filter 0.16s ease;
 }
 
 .btn-glow-run:hover:not(:disabled) {
   transform: translateY(-1px);
-  box-shadow: 0 6px 20px rgba(16, 185, 129, 0.42);
+  box-shadow: 0 6px 20px rgba(var(--accent-rgb), 0.42);
   filter: brightness(1.04);
 }
 
@@ -716,19 +716,19 @@ onMounted(() => {
   gap: 8px;
   padding: 7px 14px;
   border-radius: 99px;
-  background: rgba(16, 185, 129, 0.12);
-  border: 1px solid rgba(16, 185, 129, 0.35);
+  background: var(--accent-soft);
+  border: 1px solid var(--accent-border);
   cursor: pointer;
   font-weight: 800;
   font-size: 12.2px;
-  color: var(--success);
+  color: var(--accent-strong);
   user-select: none;
 }
 
 .mem-autoguard-pill input[type="checkbox"] {
   width: 15px;
   height: 15px;
-  accent-color: #10b981;
+  accent-color: var(--accent);
   cursor: pointer;
 }
 </style>

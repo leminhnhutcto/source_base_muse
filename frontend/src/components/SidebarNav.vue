@@ -38,12 +38,32 @@
     <div class="sidebar-footer">
       <button
         v-if="updateInfo?.has_update && updateInfo.latest"
-        class="btn btn-success"
+        class="btn btn-primary"
         style="width: 100%"
         @click="startUpdate"
       >
         ⬆ Cập nhật v{{ updateInfo.latest.version }}
       </button>
+
+      <div class="theme-palette-bar" role="radiogroup" aria-label="Chọn màu giao diện">
+        <span class="theme-palette-label">Màu chủ đạo</span>
+        <div class="theme-palette-dots">
+          <button
+            v-for="item in COLOR_THEMES"
+            :key="item.id"
+            type="button"
+            class="theme-dot-btn"
+            :class="{ active: colorTheme === item.id }"
+            :style="{ '--swatch-color': item.swatch }"
+            :title="item.name"
+            :data-tooltip="item.name"
+            :aria-label="item.name"
+            :aria-checked="colorTheme === item.id"
+            role="radio"
+            @click="setColorTheme(item.id)"
+          ></button>
+        </div>
+      </div>
 
       <div v-if="snapshot.session" class="user-card" @click="welcomeModalOpen = true" title="Xem bảng tin & gói cước">
         <img v-if="snapshot.session.avatar" :src="snapshot.session.avatar" class="user-avatar" alt="Avatar" />
@@ -76,7 +96,7 @@
 
 <script setup lang="ts">
 import { computed, onMounted, ref } from "vue";
-import { resolveCanonicalViewKey, useAppState } from "../composables/useAppState";
+import { COLOR_THEMES, resolveCanonicalViewKey, useAppState } from "../composables/useAppState";
 import { useAuthStore } from "../composables/useAuthStore";
 import type { AppUpdateCheckResult } from "../types/api";
 
@@ -85,9 +105,11 @@ const {
   menusLoading,
   activeTab,
   theme,
+  colorTheme,
   navCounts,
   welcomeModalOpen,
   toggleTheme,
+  setColorTheme,
   refreshMenus,
   setActiveTab,
   pushToast,

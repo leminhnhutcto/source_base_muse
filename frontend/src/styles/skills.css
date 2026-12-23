@@ -9,13 +9,13 @@
   --sk-line: var(--border);
   --sk-line-strong: var(--border-strong);
   --sk-muted: var(--text-muted);
-  --sk-accent-strong: #059669;
-  --sk-accent-soft: rgba(16, 185, 129, 0.14);
+  --sk-accent-strong: var(--accent-strong);
+  --sk-accent-soft: var(--accent-soft);
 }
 
 [data-theme="dark"] .skills-view-root {
-  --sk-accent-strong: #34d399;
-  --sk-accent-soft: rgba(16, 185, 129, 0.18);
+  --sk-accent-strong: var(--accent-strong);
+  --sk-accent-soft: var(--accent-soft);
 }
 
 @keyframes skillLaunchSweep {
@@ -52,10 +52,10 @@
   flex-wrap: wrap;
   padding: 15px 20px;
   border-radius: 15px;
-  background: linear-gradient(135deg, #064e3b 0%, #065f46 55%, #047857 100%);
-  border: 1.5px solid rgba(52, 211, 153, 0.45);
+  background: var(--hero-bg);
+  border: 1.5px solid var(--hero-border);
   color: #ffffff;
-  box-shadow: 0 10px 26px rgba(4, 96, 68, 0.18);
+  box-shadow: var(--hero-shadow);
 }
 
 .skills-view-root .skill-launch-hero::after {
@@ -90,9 +90,9 @@
   align-self: flex-start;
   padding: 3px 11px;
   border-radius: 99px;
-  background: linear-gradient(135deg, rgba(16, 185, 129, 0.34) 0%, rgba(14, 165, 233, 0.28) 100%);
-  border: 1px solid rgba(110, 231, 183, 0.65);
-  color: #d1fae5;
+  background: var(--hero-ribbon-bg);
+  border: 1px solid var(--hero-ribbon-border);
+  color: var(--hero-ribbon-text);
   font-size: 11px;
   font-weight: 900;
   letter-spacing: 0.4px;
@@ -102,7 +102,7 @@
   width: 8px;
   height: 8px;
   border-radius: 50%;
-  background: #34d399;
+  background: var(--hero-dot);
   animation: skillDotBlink 1.6s ease-in-out infinite;
 }
 
@@ -299,7 +299,7 @@
 
 .skills-view-root .skill-tag:hover,
 .skills-view-root .skill-tag.active {
-  border-color: #10b981;
+  border-color: var(--accent);
   background: var(--sk-accent-soft);
   color: var(--sk-accent-strong);
 }
@@ -537,10 +537,10 @@
 }
 
 .skills-view-root .mpl-topic-pill.active {
-  background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+  background: var(--accent-gradient);
   color: #ffffff;
-  border-color: #059669;
-  box-shadow: 0 2px 6px rgba(16, 185, 129, 0.25);
+  border-color: var(--accent-hover);
+  box-shadow: var(--accent-glow);
 }
 
 .skills-view-root .mpl-bulk-selection-bar {
@@ -577,8 +577,8 @@
 }
 
 .skills-view-root .mpl-card.is-selected {
-  border-color: #10b981;
-  box-shadow: 0 0 0 2px rgba(16, 185, 129, 0.28);
+  border-color: var(--accent);
+  box-shadow: 0 0 0 2px rgba(var(--accent-rgb), 0.28);
 }
 
 .skills-view-root .mpl-card.is-active-template {
@@ -624,7 +624,7 @@
   left: 7px;
   width: 17px;
   height: 17px;
-  accent-color: #10b981;
+  accent-color: var(--accent);
   cursor: pointer;
   z-index: 2;
 }
@@ -832,5 +832,5 @@
 
 .skills-view-root .auto-reset-pill-toggle input {
   width: auto;
-  accent-color: #10b981;
+  accent-color: var(--accent);
 }

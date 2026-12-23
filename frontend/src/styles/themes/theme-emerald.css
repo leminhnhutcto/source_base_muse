@@ -1,0 +1,95 @@
+/* ==========================================================================
+   THEME 1: XANH LÁ (EMERALD) — Primary #059669
+   Supports both Light and Dark mode while preserving the Emerald brand tone.
+   ========================================================================== */
+
+:root[data-color-theme="emerald"],
+[data-color-theme="emerald"][data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #060c0a;
+  --bg-elevated: #0b1512;
+  --bg-card: #101d19;
+  --bg-hover: #162822;
+  --bg-input: #09120f;
+  --border: rgba(167, 243, 208, 0.1);
+  --border-strong: rgba(167, 243, 208, 0.18);
+  --text: #ecf8f3;
+  --text-muted: #8fb3a4;
+
+  --accent: #10b981;
+  --accent-hover: #059669;
+  --accent-strong: #34d399;
+  --accent-rgb: 16, 185, 129;
+  --accent-soft: rgba(16, 185, 129, 0.16);
+  --accent-border: rgba(16, 185, 129, 0.42);
+  --accent-glow: 0 4px 16px rgba(16, 185, 129, 0.28);
+  --accent-gradient: linear-gradient(135deg, #10b981 0%, #059669 100%);
+
+  --hero-bg: linear-gradient(135deg, #064e3b 0%, #065f46 55%, #047857 100%);
+  --hero-border: rgba(52, 211, 153, 0.45);
+  --hero-shadow: 0 10px 26px rgba(4, 96, 68, 0.28);
+  --hero-ribbon-bg: rgba(16, 185, 129, 0.3);
+  --hero-ribbon-border: rgba(110, 231, 183, 0.65);
+  --hero-ribbon-text: #d1fae5;
+  --hero-dot: #34d399;
+
+  --nav-active-bg: rgba(16, 185, 129, 0.18);
+  --nav-active-border: rgba(52, 211, 153, 0.45);
+  --nav-active-text: #34d399;
+  --nav-active-sub: rgba(167, 243, 208, 0.78);
+  --nav-active-icon-bg: rgba(16, 185, 129, 0.22);
+  --nav-active-shadow: 0 2px 10px rgba(16, 185, 129, 0.16);
+
+  --success: #10b981;
+  --success-soft: rgba(16, 185, 129, 0.16);
+  --warning: #f59e0b;
+  --warning-soft: rgba(245, 158, 11, 0.16);
+  --danger: #ef4444;
+  --danger-soft: rgba(239, 68, 68, 0.16);
+  --shadow: 0 12px 32px rgba(0, 0, 0, 0.44);
+}
+
+[data-color-theme="emerald"][data-theme="light"] {
+  color-scheme: light;
+  --bg: #eef5f2;
+  --bg-elevated: #ffffff;
+  --bg-card: #ffffff;
+  --bg-hover: #e6f2ec;
+  --bg-input: #f5faf7;
+  --border: #d7e7df;
+  --border-strong: #b9d5c7;
+  --text: #0c1f17;
+  --text-muted: #527063;
+
+  --accent: #059669;
+  --accent-hover: #047857;
+  --accent-strong: #047857;
+  --accent-rgb: 5, 150, 105;
+  --accent-soft: rgba(5, 150, 105, 0.12);
+  --accent-border: rgba(5, 150, 105, 0.36);
+  --accent-glow: 0 4px 14px rgba(5, 150, 105, 0.26);
+  --accent-gradient: linear-gradient(135deg, #059669 0%, #10b981 100%);
+
+  --hero-bg: linear-gradient(135deg, #064e3b 0%, #065f46 55%, #059669 100%);
+  --hero-border: rgba(52, 211, 153, 0.45);
+  --hero-shadow: 0 10px 26px rgba(5, 150, 105, 0.2);
+  --hero-ribbon-bg: rgba(16, 185, 129, 0.28);
+  --hero-ribbon-border: rgba(110, 231, 183, 0.65);
+  --hero-ribbon-text: #d1fae5;
+  --hero-dot: #34d399;
+
+  --nav-active-bg: #059669;
+  --nav-active-border: #047857;
+  --nav-active-text: #ffffff;
+  --nav-active-sub: rgba(255, 255, 255, 0.84);
+  --nav-active-icon-bg: rgba(255, 255, 255, 0.16);
+  --nav-active-shadow: 0 4px 12px rgba(5, 150, 105, 0.28);
+
+  --success: #059669;
+  --success-soft: rgba(5, 150, 105, 0.12);
+  --warning: #d97706;
+  --warning-soft: rgba(217, 119, 6, 0.12);
+  --danger: #dc2626;
+  --danger-soft: rgba(220, 38, 38, 0.12);
+  --shadow: 0 10px 28px rgba(6, 78, 59, 0.09);
+}

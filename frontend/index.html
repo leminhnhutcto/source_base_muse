@@ -1,9 +1,23 @@
 <!DOCTYPE html>
-<html lang="vi" data-theme="dark">
+<html lang="vi" data-theme="dark" data-color-theme="emerald">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Mega Tool Muse</title>
+  <script>
+    (function () {
+      try {
+        var mode = localStorage.getItem("mega_tool_theme");
+        if (mode === "light" || mode === "dark") {
+          document.documentElement.setAttribute("data-theme", mode);
+        }
+        var color = localStorage.getItem("mega_tool_color_theme");
+        if (color === "emerald" || color === "blue" || color === "violet") {
+          document.documentElement.setAttribute("data-color-theme", color);
+        }
+      } catch (e) {}
+    })();
+  </script>
 </head>
 <body>
   <div id="app"></div>

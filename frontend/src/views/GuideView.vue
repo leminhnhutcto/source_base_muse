@@ -312,10 +312,10 @@ function goToView(target: CanonicalViewKey) {
   flex-wrap: wrap;
   padding: 14px 18px;
   border-radius: 14px;
-  background: linear-gradient(135deg, #07382d 0%, #065f46 58%, #049a6c 100%);
-  border: 1.5px solid rgba(35, 226, 163, 0.45);
+  background: var(--hero-bg);
+  border: 1.5px solid var(--hero-border);
   color: #ffffff;
-  box-shadow: 0 8px 22px rgba(7, 56, 45, 0.16);
+  box-shadow: var(--hero-shadow);
 }
 
 .guide-hero-banner h2 {
@@ -378,7 +378,7 @@ function goToView(target: CanonicalViewKey) {
   gap: 8px;
   font-size: 14px;
   font-weight: 900;
-  color: var(--success);
+  color: var(--accent-strong);
   padding-bottom: 6px;
   border-bottom: 1px dashed var(--border-strong);
 }
@@ -390,7 +390,7 @@ function goToView(target: CanonicalViewKey) {
   width: 22px;
   height: 22px;
   border-radius: 50%;
-  background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+  background: var(--accent-gradient);
   color: #ffffff;
   font-size: 12px;
   font-weight: 900;

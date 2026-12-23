@@ -10,24 +10,24 @@
   --acc-line: var(--border);
   --acc-line-strong: var(--border-strong);
   --acc-muted: var(--text-muted);
-  --acc-accent-strong: #10b981;
+  --acc-accent-strong: var(--accent-strong);
   --acc-font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, "JetBrains Mono", monospace;
 }
 
 .accounts-view-root input[type="checkbox"] {
-  accent-color: #10b981;
+  accent-color: var(--accent);
   width: auto;
 }
 
 .accounts-view-root .btn-primary {
-  background: #10b981;
-  border-color: #059669;
+  background: var(--accent);
+  border-color: var(--accent-hover);
   color: #ffffff;
 }
 
 .accounts-view-root .btn-primary:hover:not(:disabled) {
-  background: #059669;
-  border-color: #047857;
+  background: var(--accent-hover);
+  border-color: var(--accent-hover);
 }
 
 .accounts-view-root .btn-sm {
@@ -37,7 +37,7 @@
 }
 
 [data-theme="dark"] .accounts-view-root {
-  --acc-accent-strong: #22e07a;
+  --acc-accent-strong: var(--accent-strong);
 }
 
 /* Row 1: Top Action & Search Bar */
@@ -79,19 +79,19 @@
 }
 
 .btn.acc-mc-btn-add {
-  background: #10b981;
-  border: 1px solid #059669;
+  background: var(--accent);
+  border: 1px solid var(--accent-hover);
   color: #ffffff;
   font-weight: 700;
   height: 29px;
   padding: 0 10px;
   font-size: 11.6px;
   border-radius: 7px;
-  box-shadow: 0 2px 6px rgba(16, 185, 129, 0.24);
+  box-shadow: var(--accent-glow);
 }
 
 .btn.acc-mc-btn-add:hover {
-  background: #059669;
+  background: var(--accent-hover);
 }
 
 .btn.acc-mc-btn-outline {
@@ -110,8 +110,8 @@
 }
 
 .btn.acc-mc-btn-proxy-pill {
-  background: rgba(16, 185, 129, 0.12);
-  border: 1px solid rgba(16, 185, 129, 0.38);
+  background: var(--accent-soft);
+  border: 1px solid var(--accent-border);
   color: var(--acc-accent-strong);
   font-weight: 700;
   height: 29px;

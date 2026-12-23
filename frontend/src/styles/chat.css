@@ -196,7 +196,7 @@
 /* Clone Card inside Chat View */
 .clone-chat-card {
   background: var(--accent-soft);
-  border: 1.5px solid rgba(59, 130, 246, 0.36);
+  border: 1.5px solid var(--accent-border);
   border-radius: 10px;
   padding: 9px 10px;
   display: flex;
@@ -246,7 +246,7 @@
   min-height: 29px;
   padding: 2px 5px;
   border-radius: 7px;
-  border: 1px dashed rgba(59, 130, 246, 0.42);
+  border: 1px dashed var(--accent-border);
   background: var(--bg-card);
   transition: border-color 0.14s ease, background 0.14s ease;
 }
@@ -325,7 +325,7 @@
   font-weight: 700;
   color: var(--accent);
   background: var(--bg-card);
-  border: 1px solid rgba(59, 130, 246, 0.35);
+  border: 1px solid var(--accent-border);
   padding: 2px 7px;
   border-radius: 99px;
   white-space: nowrap;
@@ -365,7 +365,6 @@
   overflow-x: auto;
   overflow-y: hidden;
   white-space: nowrap;
-  scrollbar-width: thin;
 }
 
 .chat-chips-list {

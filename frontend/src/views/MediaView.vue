@@ -948,7 +948,7 @@ onActivated(() => {
 
 .stat-pill.accent {
   background: var(--accent-soft);
-  border-color: rgba(59, 130, 246, 0.35);
+  border-color: var(--accent-border);
   color: var(--accent);
 }
 
@@ -969,7 +969,7 @@ onActivated(() => {
 
 .topbar-action-cluster.primary-cluster {
   background: var(--accent-soft);
-  border-color: rgba(59, 130, 246, 0.32);
+  border-color: var(--accent-border);
 }
 
 .studio-topbar .btn,
@@ -1054,7 +1054,7 @@ onActivated(() => {
   padding: 3px 8px;
   border-radius: 999px;
   background: rgba(15, 23, 42, 0.86);
-  border: 1px solid rgba(59, 130, 246, 0.55);
+  border: 1px solid var(--accent-border);
   color: #ffffff;
   font-size: 11px;
   font-weight: 800;
@@ -1089,7 +1089,7 @@ onActivated(() => {
   font-weight: 800;
   background: var(--accent-soft);
   color: var(--accent);
-  border: 1px solid rgba(59, 130, 246, 0.28);
+  border: 1px solid var(--accent-border);
   max-width: 100%;
   overflow: hidden;
   text-overflow: ellipsis;

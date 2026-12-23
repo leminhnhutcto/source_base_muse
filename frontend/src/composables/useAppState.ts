@@ -113,6 +113,43 @@ export function resolveCanonicalViewKey(menuCode: string): CanonicalViewKey | nu
   return null;
 }
 
+export type ColorTheme = "emerald" | "blue" | "violet";
+
+export interface ColorThemeOption {
+  id: ColorTheme;
+  name: string;
+  swatch: string;
+}
+
+export const COLOR_THEMES: readonly ColorThemeOption[] = [
+  { id: "emerald", name: "Xanh lá", swatch: "#059669" },
+  { id: "blue", name: "Xanh dương", swatch: "#2563EB" },
+  { id: "violet", name: "Tím", swatch: "#5B4FB9" },
+] as const;
+
+const THEME_MODE_STORAGE_KEY = "mega_tool_theme";
+const COLOR_THEME_STORAGE_KEY = "mega_tool_color_theme";
+
+function loadSavedThemeMode(): "dark" | "light" {
+  try {
+    const raw = localStorage.getItem(THEME_MODE_STORAGE_KEY);
+    if (raw === "light" || raw === "dark") return raw;
+  } catch {
+    // ignore storage errors
+  }
+  return "dark";
+}
+
+function loadSavedColorTheme(): ColorTheme {
+  try {
+    const raw = localStorage.getItem(COLOR_THEME_STORAGE_KEY);
+    if (raw === "emerald" || raw === "blue" || raw === "violet") return raw;
+  } catch {
+    // ignore storage errors
+  }
+  return "emerald";
+}
+
 export interface ToastMessage {
   id: number;
   text: string;
@@ -123,9 +160,8 @@ const dynamicMenus = ref<AppMenuItem[]>([]);
 const menusLoaded = ref(false);
 const menusLoading = ref(false);
 const activeTab = ref<string>("");
-const theme = ref<"dark" | "light">(
-  (localStorage.getItem("mega_tool_theme") as "dark" | "light") || "dark"
-);
+const theme = ref<"dark" | "light">(loadSavedThemeMode());
+const colorTheme = ref<ColorTheme>(loadSavedColorTheme());
 const studioBaseUrl = ref<string>("");
 const toasts = ref<ToastMessage[]>([]);
 const navCounts = ref<Record<string, number>>({});
@@ -136,10 +172,25 @@ let toastSeq = 1;
 function applyTheme(next: "dark" | "light"): void {
   theme.value = next;
   document.documentElement.setAttribute("data-theme", next);
-  localStorage.setItem("mega_tool_theme", next);
+  try {
+    localStorage.setItem(THEME_MODE_STORAGE_KEY, next);
+  } catch {
+    // ignore storage errors
+  }
+}
+
+function applyColorTheme(next: ColorTheme): void {
+  colorTheme.value = next;
+  document.documentElement.setAttribute("data-color-theme", next);
+  try {
+    localStorage.setItem(COLOR_THEME_STORAGE_KEY, next);
+  } catch {
+    // ignore storage errors
+  }
 }
 
 applyTheme(theme.value);
+applyColorTheme(colorTheme.value);
 
 export function useAppState() {
   function pushToast(text: string, type: "info" | "success" | "error" = "info"): void {
@@ -152,6 +203,10 @@ export function useAppState() {
 
   function toggleTheme(): void {
     applyTheme(theme.value === "dark" ? "light" : "dark");
+  }
+
+  function setColorTheme(next: ColorTheme): void {
+    applyColorTheme(next);
   }
 
   async function refreshMenus(): Promise<AppMenuItem[]> {
@@ -211,12 +266,14 @@ export function useAppState() {
     menusLoading,
     activeTab,
     theme,
+    colorTheme,
     studioBaseUrl,
     toasts,
     navCounts,
     welcomeModalOpen,
     pushToast,
     toggleTheme,
+    setColorTheme,
     refreshMenus,
     ensureStudioBaseUrl,
     setActiveTab,

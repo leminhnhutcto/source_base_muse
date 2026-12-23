@@ -1,0 +1,95 @@
+/* ==========================================================================
+   THEME 3: TÍM (VIOLET / INDIGO) — Primary #5B4FB9
+   Supports both Light and Dark mode while preserving the Violet brand tone.
+   ========================================================================== */
+
+:root[data-color-theme="violet"],
+[data-color-theme="violet"][data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #080712;
+  --bg-elevated: #110f21;
+  --bg-card: #16142b;
+  --bg-hover: #1f1c3b;
+  --bg-input: #0d0b1a;
+  --border: rgba(196, 189, 250, 0.1);
+  --border-strong: rgba(196, 189, 250, 0.18);
+  --text: #f0effb;
+  --text-muted: #9893b8;
+
+  --accent: #7468d6;
+  --accent-hover: #5b4fb9;
+  --accent-strong: #a59cf0;
+  --accent-rgb: 116, 104, 214;
+  --accent-soft: rgba(116, 104, 214, 0.18);
+  --accent-border: rgba(149, 139, 232, 0.44);
+  --accent-glow: 0 4px 16px rgba(116, 104, 214, 0.3);
+  --accent-gradient: linear-gradient(135deg, #7468d6 0%, #5b4fb9 100%);
+
+  --hero-bg: linear-gradient(135deg, #271f5c 0%, #3d3288 55%, #5b4fb9 100%);
+  --hero-border: rgba(165, 156, 240, 0.45);
+  --hero-shadow: 0 10px 26px rgba(91, 79, 185, 0.3);
+  --hero-ribbon-bg: rgba(124, 110, 230, 0.32);
+  --hero-ribbon-border: rgba(196, 189, 250, 0.65);
+  --hero-ribbon-text: #ede9fe;
+  --hero-dot: #a59cf0;
+
+  --nav-active-bg: rgba(116, 104, 214, 0.22);
+  --nav-active-border: rgba(165, 156, 240, 0.48);
+  --nav-active-text: #b4acf5;
+  --nav-active-sub: rgba(212, 207, 252, 0.78);
+  --nav-active-icon-bg: rgba(116, 104, 214, 0.24);
+  --nav-active-shadow: 0 2px 10px rgba(116, 104, 214, 0.2);
+
+  --success: #10b981;
+  --success-soft: rgba(16, 185, 129, 0.16);
+  --warning: #f59e0b;
+  --warning-soft: rgba(245, 158, 11, 0.16);
+  --danger: #ef4444;
+  --danger-soft: rgba(239, 68, 68, 0.16);
+  --shadow: 0 12px 32px rgba(0, 0, 0, 0.44);
+}
+
+[data-color-theme="violet"][data-theme="light"] {
+  color-scheme: light;
+  --bg: #f1f0f9;
+  --bg-elevated: #ffffff;
+  --bg-card: #ffffff;
+  --bg-hover: #eceaf8;
+  --bg-input: #f8f7fd;
+  --border: #dfddf0;
+  --border-strong: #c8c4e4;
+  --text: #16132b;
+  --text-muted: #656085;
+
+  --accent: #5b4fb9;
+  --accent-hover: #4a3fa0;
+  --accent-strong: #4a3fa0;
+  --accent-rgb: 91, 79, 185;
+  --accent-soft: rgba(91, 79, 185, 0.12);
+  --accent-border: rgba(91, 79, 185, 0.36);
+  --accent-glow: 0 4px 14px rgba(91, 79, 185, 0.28);
+  --accent-gradient: linear-gradient(135deg, #5b4fb9 0%, #6c61c0 100%);
+
+  --hero-bg: linear-gradient(135deg, #2e256d 0%, #433893 55%, #5b4fb9 100%);
+  --hero-border: rgba(165, 156, 240, 0.45);
+  --hero-shadow: 0 10px 26px rgba(91, 79, 185, 0.24);
+  --hero-ribbon-bg: rgba(124, 110, 230, 0.3);
+  --hero-ribbon-border: rgba(196, 189, 250, 0.65);
+  --hero-ribbon-text: #ede9fe;
+  --hero-dot: #a59cf0;
+
+  --nav-active-bg: #5b4fb9;
+  --nav-active-border: #4a3fa0;
+  --nav-active-text: #ffffff;
+  --nav-active-sub: rgba(255, 255, 255, 0.84);
+  --nav-active-icon-bg: rgba(255, 255, 255, 0.16);
+  --nav-active-shadow: 0 4px 12px rgba(91, 79, 185, 0.3);
+
+  --success: #059669;
+  --success-soft: rgba(5, 150, 105, 0.12);
+  --warning: #d97706;
+  --warning-soft: rgba(217, 119, 6, 0.12);
+  --danger: #dc2626;
+  --danger-soft: rgba(220, 38, 38, 0.12);
+  --shadow: 0 10px 28px rgba(46, 37, 109, 0.09);
+}

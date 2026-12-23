@@ -9,13 +9,13 @@
   --ap-line: var(--border);
   --ap-line-strong: var(--border-strong);
   --ap-muted: var(--text-muted);
-  --ap-accent-strong: #059669;
-  --ap-accent-soft: rgba(16, 185, 129, 0.14);
+  --ap-accent-strong: var(--accent-strong);
+  --ap-accent-soft: var(--accent-soft);
 }
 
 [data-theme="dark"] .autopost-view-root {
-  --ap-accent-strong: #34d399;
-  --ap-accent-soft: rgba(16, 185, 129, 0.18);
+  --ap-accent-strong: var(--accent-strong);
+  --ap-accent-soft: var(--accent-soft);
 }
 
 @keyframes autopostSweep {
@@ -52,10 +52,10 @@
   flex-wrap: wrap;
   padding: 15px 20px;
   border-radius: 15px;
-  background: linear-gradient(135deg, #0f2f57 0%, #065f46 58%, #047857 100%);
-  border: 1.5px solid rgba(52, 211, 153, 0.45);
+  background: var(--hero-bg);
+  border: 1.5px solid var(--hero-border);
   color: #ffffff;
-  box-shadow: 0 10px 26px rgba(4, 96, 68, 0.18);
+  box-shadow: var(--hero-shadow);
 }
 
 .autopost-view-root .autopost-vip-hero::after {
@@ -90,9 +90,9 @@
   align-self: flex-start;
   padding: 3px 11px;
   border-radius: 99px;
-  background: linear-gradient(135deg, rgba(16, 185, 129, 0.32) 0%, rgba(59, 130, 246, 0.3) 100%);
-  border: 1px solid rgba(110, 231, 183, 0.65);
-  color: #d1fae5;
+  background: var(--hero-ribbon-bg);
+  border: 1px solid var(--hero-ribbon-border);
+  color: var(--hero-ribbon-text);
   font-size: 11px;
   font-weight: 900;
   letter-spacing: 0.4px;
@@ -102,7 +102,7 @@
   width: 8px;
   height: 8px;
   border-radius: 50%;
-  background: #34d399;
+  background: var(--hero-dot);
   animation: autopostDotPulse 1.6s ease-in-out infinite;
 }
 
