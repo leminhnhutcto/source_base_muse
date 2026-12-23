@@ -18,7 +18,26 @@ export type CanonicalViewKey =
   | "tasks"
   | "api";
 
+export const RECOMMENDED_MENU_CODES: Record<CanonicalViewKey, string> = {
+  batch: "batch-muse-ai",
+  consistent: "consistent-muse-ai",
+  images: "image-muse-ai",
+  accounts: "accounts-muse-ai",
+  skills: "skills-muse-ai",
+  autopost: "autopost-muse-ai",
+  tiktok: "tiktok-muse-ai",
+  chat: "chat-muse-ai",
+  links: "links-muse-ai",
+  vieneu: "vieneu-muse-ai",
+  media: "media-muse-ai",
+  guide: "guide-muse-ai",
+  memory: "memory-muse-ai",
+  tasks: "tasks-muse-ai",
+  api: "api-muse-ai",
+};
+
 const VIEW_ALIASES: Record<string, CanonicalViewKey> = {
+  // Base canonical keys & aliases
   batch: "batch",
   bulk: "batch",
   video_batch: "batch",
@@ -42,6 +61,7 @@ const VIEW_ALIASES: Record<string, CanonicalViewKey> = {
   chat: "chat",
   script: "chat",
   links: "links",
+  link: "links",
   clone: "links",
   video_clone: "links",
   vieneu: "vieneu",
@@ -54,17 +74,43 @@ const VIEW_ALIASES: Record<string, CanonicalViewKey> = {
   memory: "memory",
   ram: "memory",
   tasks: "tasks",
+  task: "tasks",
   logs: "tasks",
   api: "api",
   settings: "api",
+  setting: "api",
 };
+
+const APP_SCOPE_PATTERNS = [
+  /_mega_tool_muse$/,
+  /^mega_tool_muse_/,
+  /_muse_ai$/,
+  /^muse_ai_/,
+  /_muse$/,
+  /^muse_/,
+];
 
 export function resolveCanonicalViewKey(menuCode: string): CanonicalViewKey | null {
   const clean = String(menuCode || "")
     .trim()
     .toLowerCase()
-    .replace(/[-\s]+/g, "_");
-  return VIEW_ALIASES[clean] || null;
+    .replace(/[-\s]+/g, "_")
+    .replace(/^_+|_+$/g, "");
+
+  if (!clean) return null;
+  if (VIEW_ALIASES[clean]) return VIEW_ALIASES[clean];
+
+  // Strip app-scoped suffix/prefix (e.g. batch-muse-ai -> batch, image-muse -> image -> images)
+  for (const pattern of APP_SCOPE_PATTERNS) {
+    if (pattern.test(clean)) {
+      const stripped = clean.replace(pattern, "").replace(/^_+|_+$/g, "");
+      if (stripped && VIEW_ALIASES[stripped]) {
+        return VIEW_ALIASES[stripped];
+      }
+    }
+  }
+
+  return null;
 }
 
 export interface ToastMessage {
@@ -112,7 +158,12 @@ export function useAppState() {
     menusLoading.value = true;
     try {
       const res = await window.megaToolApi.getAppMenus();
-      const list = Array.isArray(res.menus) ? res.menus : [];
+      const list = (Array.isArray(res.menus) ? [...res.menus] : []).sort((a, b) => {
+        const sa = Number.isFinite(a.sort_order) ? a.sort_order : Number.isFinite(a.sort) ? a.sort : Number.MAX_SAFE_INTEGER;
+        const sb = Number.isFinite(b.sort_order) ? b.sort_order : Number.isFinite(b.sort) ? b.sort : Number.MAX_SAFE_INTEGER;
+        if (sa !== sb) return sa - sb;
+        return String(a.id).localeCompare(String(b.id), undefined, { numeric: true });
+      });
       dynamicMenus.value = list;
       menusLoaded.value = true;
 
