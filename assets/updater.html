@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mega Tool Muse — Đang cập nhật phiên bản mới</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #0b0f17;
+      --card: #131a27;
+      --border: rgba(255, 255, 255, 0.1);
+      --text: #f3f6fc;
+      --muted: #93a1b8;
+      --accent: #3b82f6;
+      --accent-2: #06b6d4;
+      --danger: #ef4444;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: radial-gradient(circle at top, #17233b 0%, var(--bg) 65%);
+      color: var(--text);
+      height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      user-select: none;
+    }
+    .card {
+      width: 100%;
+      max-width: 460px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 26px 24px;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.45);
+    }
+    .title {
+      font-size: 18px;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+    .sub {
+      font-size: 13px;
+      color: var(--muted);
+      margin-bottom: 18px;
+      line-height: 1.5;
+    }
+    .bar-wrap {
+      width: 100%;
+      height: 10px;
+      background: rgba(255, 255, 255, 0.08);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 12px;
+    }
+    .bar-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--accent), var(--accent-2));
+      transition: width 0.2s ease;
+    }
+    .meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .error {
+      margin-top: 14px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: rgba(239, 68, 68, 0.14);
+      border: 1px solid rgba(239, 68, 68, 0.35);
+      color: #fca5a5;
+      font-size: 12.5px;
+      display: none;
+      line-height: 1.45;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <div class="title">Đang cập nhật Mega Tool Muse</div>
+    <div class="sub" id="statusText">Đang chuẩn bị tải bản cập nhật mới nhất...</div>
+    <div class="bar-wrap"><div class="bar-fill" id="barFill"></div></div>
+    <div class="meta">
+      <span id="phaseText">Khởi tạo</span>
+      <span id="pctText">0%</span>
+    </div>
+    <div class="error" id="errorBox"></div>
+  </div>
+  <script>
+    const statusText = document.getElementById("statusText");
+    const barFill = document.getElementById("barFill");
+    const phaseText = document.getElementById("phaseText");
+    const pctText = document.getElementById("pctText");
+    const errorBox = document.getElementById("errorBox");
+
+    if (window.megaToolApi && typeof window.megaToolApi.onUpdateProgress === "function") {
+      window.megaToolApi.onUpdateProgress((p) => {
+        if (!p) return;
+        const pct = Math.max(0, Math.min(100, Number(p.percent || 0)));
+        barFill.style.width = pct + "%";
+        pctText.textContent = pct.toFixed(0) + "%";
+        if (p.message) statusText.textContent = p.message;
+        if (p.phase) phaseText.textContent = p.phase;
+        if (p.error) {
+          errorBox.style.display = "block";
+          errorBox.textContent = p.error;
+        }
+      });
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,104 @@
+{
+  "name": "mega-tool-muse",
+  "version": "1.0.0",
+  "productName": "Mega Tool Muse",
+  "description": "Mega Tool Muse — Nền tảng tự động hóa tạo Video AI, Video Đồng Nhất, Ảnh AI, Clone Giọng Nói và Xây Kênh TikTok",
+  "main": "dist-backend/main.js",
+  "scripts": {
+    "copy:core": "node scripts/copy-core.js",
+    "dev:frontend": "vite --config frontend/vite.config.ts",
+    "dev:backend": "node scripts/copy-core.js && tsc -p backend/tsconfig.json --watch",
+    "dev:electron": "node scripts/dev-electron.js",
+    "serve": "concurrently -k \"npm run dev:frontend\" \"npm run dev:backend\" \"npm run dev:electron\"",
+    "build:frontend": "vite build --config frontend/vite.config.ts",
+    "build:backend": "tsc -p backend/tsconfig.json && node scripts/copy-core.js",
+    "obfuscate:backend": "node scripts/obfuscate-backend.js",
+    "compile:bytecode": "node scripts/compile-bytecode.js",
+    "build:dev": "npm run build:frontend && npm run build:backend",
+    "build": "npm run build:frontend && npm run build:backend && npm run obfuscate:backend && npm run compile:bytecode",
+    "dist:win": "npm run build && electron-builder --win",
+    "dist:mac": "npm run build && electron-builder --mac"
+  },
+  "dependencies": {
+    "bytenode": "^1.5.7",
+    "dotenv": "^16.4.7",
+    "google-auth-library": "^9.15.1",
+    "jose": "^5.9.6",
+    "node-machine-id": "^1.1.12",
+    "sql.js": "^1.12.0"
+  },
+  "devDependencies": {
+    "@electron/fuses": "^1.8.0",
+    "@types/node": "^22.10.2",
+    "@vitejs/plugin-vue": "^5.2.1",
+    "asarmor": "^3.0.2",
+    "concurrently": "^9.1.2",
+    "electron": "^35.0.0",
+    "electron-builder": "^25.1.8",
+    "javascript-obfuscator": "^4.1.1",
+    "resedit": "^1.7.2",
+    "typescript": "^5.8.2",
+    "vite": "^6.1.0",
+    "vite-plugin-javascript-obfuscator": "^3.1.0",
+    "vue": "^3.5.13",
+    "vue-tsc": "^2.2.0"
+  },
+  "build": {
+    "appId": "com.megatool.muse",
+    "productName": "Mega Tool Muse",
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "dist-backend/**/*",
+      "dist-frontend/**/*",
+      "assets/**/*",
+      "tools/**/*",
+      "extension/**/*",
+      "package.json",
+      "!**/*.map",
+      "!**/.env",
+      "!**/.env.*"
+    ],
+    "asar": true,
+    "asarUnpack": [
+      "tools/**/*",
+      "extension/**/*",
+      "assets/updater.html",
+      "node_modules/sql.js/dist/*.wasm"
+    ],
+    "afterPack": "scripts/after-pack.js",
+    "electronFuses": {
+      "version": "1",
+      "runAsNode": false,
+      "enableCookieEncryption": true,
+      "enableNodeOptionsEnvironmentVariable": false,
+      "enableNodeCliInspectArguments": false,
+      "enableEmbeddedAsarIntegrityValidation": true,
+      "onlyLoadAppFromAsar": true
+    },
+    "win": {
+      "icon": "assets/icon.ico",
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        },
+        {
+          "target": "portable",
+          "arch": [
+            "x64"
+          ]
+        }
+      ]
+    },
+    "mac": {
+      "icon": "assets/icon.png",
+      "target": [
+        "dmg"
+      ]
+    }
+  }
+}

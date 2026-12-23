@@ -1,0 +1,17 @@
+{
+  "manifest_version": 3,
+  "name": "EM BÔNG AI · Đồng bộ đăng nhập Muse Studio",
+  "version": "1.1.0",
+  "description": "Đồng bộ nhanh phiên đăng nhập Muse.ai từ trình duyệt về ứng dụng EM BÔNG AI Muse Studio trên máy tính của bạn.",
+  "permissions": ["cookies", "storage", "activeTab"],
+  "host_permissions": [
+    "https://muse.ai/*",
+    "https://*.muse.ai/*",
+    "http://127.0.0.1/*",
+    "http://localhost/*"
+  ],
+  "action": {
+    "default_title": "EM BÔNG AI · Đồng bộ đăng nhập",
+    "default_popup": "popup.html"
+  }
+}

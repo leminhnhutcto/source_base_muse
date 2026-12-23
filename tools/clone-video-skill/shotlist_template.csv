@@ -1,0 +1,2 @@
+shot,in_f,out_f,dur_f,shot_size,angle,lens,camera_move,move_speed,subject,action,wardrobe,prop,bg,light,palette,grade,text_osd,sfx,vo,transition_in,obstruction
+1,0,45,45,MCU,eye-level,50,handheld,2,id:NHAN_VAT_v1,giơ tay chỉ vào camera,ao so mi trang,khong,phong bep sang,soft tu cua so ben trai 5600K,#E8D9C5 #3A2E28 #C7742B,warm-film,"""3 sai lam"" x50% y20% 1 dong pop 0.2-1.2s,whoosh 0.0f,"Dung lam the nay nua",cut,

@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<style>
+  :root{color-scheme:dark}
+  *{box-sizing:border-box}
+  body{
+    width:360px;margin:0;padding:16px 18px 18px;
+    background:#07382d;color:#f0fff9;
+    font:13px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+  }
+  h1{font-size:14.5px;margin:0 0 4px;display:flex;align-items:center;gap:7px}
+  h1 .dot{width:8px;height:8px;border-radius:50%;background:#23e2a3;box-shadow:0 0 8px #23e2a3}
+  .sub{color:#99c7b8;font-size:11.5px;margin:0 0 12px}
+  label{display:block;font-size:11.5px;color:#a7f3d0;margin:10px 0 4px;font-weight:600}
+  input{
+    width:100%;padding:8px 10px;border-radius:7px;
+    border:1px solid #1c5a4a;background:#052920;color:#f0fff9;font-size:12.5px;
+    font-family:ui-monospace,SFMono-Regular,Consolas,monospace;
+  }
+  input:focus{outline:none;border-color:#23e2a3}
+  button{
+    width:100%;margin-top:14px;padding:10px;border:0;border-radius:8px;
+    background:linear-gradient(135deg,#12bd86,#049a6c);color:#fff;
+    font-size:13px;font-weight:700;cursor:pointer;
+  }
+  button:hover{filter:brightness(1.07)}
+  button:disabled{opacity:.55;cursor:default;filter:none}
+  .steps{background:#052920;border:1px solid #175342;border-radius:8px;
+    padding:9px 11px;margin-top:12px;font-size:11.5px;color:#c5ebe0;line-height:1.65}
+  .steps b{color:#ffffff}
+  #log{margin-top:12px;font-size:12px;white-space:pre-wrap;word-break:break-word;
+    font-family:ui-monospace,Consolas,monospace;display:none}
+  #log.show{display:block}
+  .ok{color:#4ade80}.bad{color:#f87171}.warn{color:#fbbf24}
+</style>
+</head>
+<body>
+  <h1><span class="dot"></span>EM BÔNG AI · Đồng bộ tài khoản</h1>
+  <p class="sub">Gửi phiên đăng nhập Muse.ai trên trình duyệt hiện tại về EM BÔNG AI Muse Studio.</p>
+
+  <label>Địa chỉ kết nối trên máy (Base URL)</label>
+  <input id="base" value="http://localhost:8638" placeholder="http://127.0.0.1:18638" spellcheck="false">
+
+  <label>API Key (Tùy chọn)</label>
+  <input id="key" placeholder="Nhập nếu có bật xác thực API" spellcheck="false">
+
+  <label>Tên gợi nhớ tài khoản (Tùy chọn)</label>
+  <input id="label" placeholder="VD: Tài khoản #1" spellcheck="false">
+
+  <button id="go">Đồng bộ vào Tool ngay</button>
+
+  <div class="steps">
+    <b>Cách dùng nhanh:</b><br>
+    1. Đăng nhập sẵn tài khoản trên trang <a href="https://muse.ai/" target="_blank" style="color:#4ade80">muse.ai</a>.<br>
+    2. Mở ứng dụng <b>EM BÔNG AI Muse Studio</b> trên máy tính rồi bấm nút đồng bộ ở trên.
+  </div>
+
+  <div id="log"></div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
