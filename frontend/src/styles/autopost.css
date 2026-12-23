@@ -1,0 +1,471 @@
+/* ==================== AUTOPOST VIEW (TỰ ĐỘNG ĐĂNG PAGE HÀNG LOẠT) ==================== */
+.autopost-view-root {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-height: 100%;
+  --ap-panel: var(--bg-card);
+  --ap-panel-soft: var(--bg-input);
+  --ap-line: var(--border);
+  --ap-line-strong: var(--border-strong);
+  --ap-muted: var(--text-muted);
+  --ap-accent-strong: var(--accent-strong);
+  --ap-accent-soft: var(--accent-soft);
+}
+
+[data-theme="dark"] .autopost-view-root {
+  --ap-accent-strong: var(--accent-strong);
+  --ap-accent-soft: var(--accent-soft);
+}
+
+@keyframes autopostSweep {
+  0% {
+    transform: translateX(-140%) skewX(-18deg);
+  }
+  55%,
+  100% {
+    transform: translateX(360%) skewX(-18deg);
+  }
+}
+
+@keyframes autopostDotPulse {
+  0%,
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.45;
+    transform: scale(0.8);
+  }
+}
+
+/* Hero Banner */
+.autopost-view-root .autopost-vip-hero {
+  position: relative;
+  overflow: hidden;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+  padding: 15px 20px;
+  border-radius: 15px;
+  background: var(--hero-bg);
+  border: 1.5px solid var(--hero-border);
+  color: #ffffff;
+  box-shadow: var(--hero-shadow);
+}
+
+.autopost-view-root .autopost-vip-hero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  width: 34%;
+  background: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0) 0%,
+    rgba(167, 243, 208, 0.14) 50%,
+    rgba(255, 255, 255, 0) 100%
+  );
+  pointer-events: none;
+  animation: autopostSweep 4.8s ease-in-out infinite;
+}
+
+.autopost-view-root .autopost-hero-left {
+  flex: 1;
+  min-width: 280px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  position: relative;
+  z-index: 1;
+}
+
+.autopost-view-root .autopost-hero-ribbon {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  align-self: flex-start;
+  padding: 3px 11px;
+  border-radius: 99px;
+  background: var(--hero-ribbon-bg);
+  border: 1px solid var(--hero-ribbon-border);
+  color: var(--hero-ribbon-text);
+  font-size: 11px;
+  font-weight: 900;
+  letter-spacing: 0.4px;
+}
+
+.autopost-view-root .autopost-hero-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--hero-dot);
+  animation: autopostDotPulse 1.6s ease-in-out infinite;
+}
+
+.autopost-view-root .autopost-hero-heading {
+  margin: 0;
+  font-size: 19px;
+  font-weight: 900;
+  color: #ffffff;
+  line-height: 1.25;
+}
+
+.autopost-view-root .autopost-hero-sub {
+  margin: 0;
+  font-size: 12.5px;
+  color: rgba(236, 253, 245, 0.9);
+  max-width: 720px;
+  line-height: 1.45;
+}
+
+.autopost-view-root .autopost-hero-stats {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  position: relative;
+  z-index: 1;
+}
+
+.autopost-view-root .autopost-hero-pill {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  border-radius: 12px;
+  background: rgba(0, 0, 0, 0.24);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+}
+
+.autopost-view-root .autopost-hero-pill-icon {
+  font-size: 18px;
+}
+
+.autopost-view-root .autopost-hero-pill strong {
+  display: block;
+  font-size: 12px;
+  font-weight: 800;
+  color: #ffffff;
+}
+
+.autopost-view-root .autopost-hero-pill span {
+  display: block;
+  font-size: 10.5px;
+  color: #a7f3d0;
+}
+
+/* Main 2-Column Vault Grid */
+.autopost-view-root .autopost-vault-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.38fr) minmax(0, 1.02fr);
+  gap: 14px;
+  align-items: start;
+}
+
+@media (max-width: 1120px) {
+  .autopost-view-root .autopost-vault-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.autopost-view-root .autopost-suite-card {
+  position: relative;
+  border: 1.5px solid rgba(16, 185, 129, 0.45);
+  box-shadow: 0 10px 26px rgba(5, 150, 105, 0.09);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-bottom: 0;
+}
+
+.autopost-view-root .autopost-card-top-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.autopost-view-root .autopost-card-badges {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  flex-wrap: wrap;
+}
+
+.autopost-view-root .autopost-badge-launch {
+  padding: 3px 10px;
+  border-radius: 99px;
+  background: linear-gradient(135deg, #059669 0%, #2563eb 100%);
+  color: #ffffff;
+  font-size: 11px;
+  font-weight: 900;
+  letter-spacing: 0.3px;
+}
+
+.autopost-view-root .autopost-badge-ready {
+  padding: 3px 10px;
+  border-radius: 99px;
+  background: rgba(16, 185, 129, 0.14);
+  border: 1px solid rgba(16, 185, 129, 0.42);
+  color: var(--ap-accent-strong);
+  font-size: 11px;
+  font-weight: 800;
+}
+
+.autopost-view-root .autopost-card-platform {
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--ap-accent-strong);
+  background: var(--ap-accent-soft);
+  padding: 3px 10px;
+  border-radius: 99px;
+}
+
+.autopost-view-root .autopost-card-header-row {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+}
+
+.autopost-view-root .autopost-emblem {
+  width: 56px;
+  height: 56px;
+  border-radius: 14px;
+  background: linear-gradient(135deg, rgba(16, 185, 129, 0.2) 0%, rgba(37, 99, 235, 0.2) 100%);
+  border: 1.5px solid rgba(16, 185, 129, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  font-size: 26px;
+}
+
+.autopost-view-root .autopost-card-title {
+  margin: 0;
+  font-size: 17px;
+  font-weight: 900;
+  color: var(--text);
+  line-height: 1.28;
+}
+
+.autopost-view-root .autopost-card-subtitle {
+  margin-top: 3px;
+  font-size: 12.5px;
+  color: var(--ap-muted);
+  line-height: 1.42;
+}
+
+.autopost-view-root .autopost-platform-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.autopost-view-root .autopost-tag {
+  padding: 4px 9px;
+  border-radius: 8px;
+  background: var(--ap-panel-soft);
+  border: 1px solid var(--ap-line);
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--text);
+  cursor: pointer;
+  transition: all 0.14s ease;
+}
+
+.autopost-view-root .autopost-tag:hover,
+.autopost-view-root .autopost-tag.active {
+  border-color: #10b981;
+  background: var(--ap-accent-soft);
+  color: var(--ap-accent-strong);
+}
+
+.autopost-view-root .autopost-feature-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.autopost-view-root .autopost-feature-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  font-size: 12.5px;
+  color: var(--text);
+  line-height: 1.45;
+  padding: 7px 10px;
+  border-radius: 10px;
+  background: var(--ap-panel-soft);
+  border: 1px solid var(--ap-line);
+}
+
+.autopost-view-root .autopost-feature-check {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+  color: #ffffff;
+  font-size: 11.5px;
+  font-weight: 900;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+
+/* Live Queue Preview Strip (unlocked) */
+.autopost-view-root .autopost-preview-strip {
+  border-radius: 11px;
+  border: 1px dashed rgba(16, 185, 129, 0.5);
+  background: var(--ap-panel-soft);
+  padding: 10px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.autopost-view-root .autopost-mock-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  padding: 7px 10px;
+  border-radius: 8px;
+  background: var(--ap-panel);
+  border: 1px solid var(--ap-line);
+  font-size: 11.8px;
+  font-weight: 700;
+}
+
+.autopost-view-root .autopost-actions-bar {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.autopost-view-root .btn-autopost-primary {
+  padding: 9px 15px;
+  border-radius: 10px;
+  border: none;
+  background: linear-gradient(135deg, #059669 0%, #10b981 60%, #2563eb 100%);
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 800;
+  cursor: pointer;
+  box-shadow: 0 6px 18px rgba(5, 150, 105, 0.28);
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.autopost-view-root .btn-autopost-primary:hover:not(:disabled) {
+  transform: translateY(-1px);
+  box-shadow: 0 9px 22px rgba(5, 150, 105, 0.38);
+}
+
+/* Right Column: Campaign Config Card */
+.autopost-view-root .autopost-config-card {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 0;
+}
+
+.autopost-view-root .autopost-config-box {
+  padding: 11px 13px;
+  border-radius: 11px;
+  background: var(--ap-panel-soft);
+  border: 1px solid var(--ap-line);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.autopost-view-root .autopost-config-title {
+  font-size: 12px;
+  font-weight: 900;
+  color: var(--ap-accent-strong);
+}
+
+.autopost-view-root .autopost-slot-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.autopost-view-root .autopost-slot-pill {
+  padding: 4px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--ap-line-strong);
+  background: var(--ap-panel);
+  color: var(--text);
+  font-size: 11.5px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.14s ease;
+}
+
+.autopost-view-root .autopost-slot-pill.active {
+  background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+  border-color: #059669;
+  color: #ffffff;
+}
+
+.autopost-view-root .autopost-platform-checks {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.autopost-view-root .autopost-check-pill {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 9px;
+  border-radius: 8px;
+  background: var(--ap-panel);
+  border: 1px solid var(--ap-line);
+  font-size: 11.8px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.autopost-view-root .autopost-check-pill input {
+  width: auto;
+  accent-color: #10b981;
+}
+
+.autopost-view-root .btn-soft {
+  background: var(--bg-input);
+  border: 1px solid var(--border-strong);
+  color: var(--text);
+}
+
+.autopost-view-root .btn-soft:hover:not(:disabled) {
+  border-color: #10b981;
+  background: var(--ap-accent-soft);
+}
+
+/* Queue Table Card */
+.autopost-view-root .autopost-queue-card {
+  margin-bottom: 0;
+}
+
+.autopost-view-root .autopost-queue-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 10px;
+}
+
+.autopost-view-root .autopost-table-input {
+  padding: 5px 8px;
+  font-size: 12px;
+}

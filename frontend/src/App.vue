@@ -30,7 +30,9 @@
           <button class="btn btn-primary" @click="refreshMenus">↻ Tải lại danh sách Menu</button>
         </div>
 
-        <component v-else-if="activeViewComponent" :is="activeViewComponent" />
+        <KeepAlive v-else-if="activeViewComponent">
+          <component :is="activeViewComponent" />
+        </KeepAlive>
 
         <div v-else class="card empty-state">
           Đang tải giao diện làm việc...

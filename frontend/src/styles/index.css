@@ -1,3 +1,7 @@
+@import "./themes/theme-emerald.css";
+@import "./themes/theme-blue.css";
+@import "./themes/theme-violet.css";
+
 :root,
 [data-theme="dark"] {
   color-scheme: dark;
@@ -12,7 +16,25 @@
   --text-muted: #94a3b8;
   --accent: #3b82f6;
   --accent-hover: #2563eb;
+  --accent-strong: #60a5fa;
+  --accent-rgb: 59, 130, 246;
   --accent-soft: rgba(59, 130, 246, 0.16);
+  --accent-border: rgba(59, 130, 246, 0.42);
+  --accent-glow: 0 4px 16px rgba(59, 130, 246, 0.28);
+  --accent-gradient: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
+  --hero-bg: linear-gradient(135deg, #0f1f4b 0%, #1e3a8a 55%, #1d4ed8 100%);
+  --hero-border: rgba(96, 165, 250, 0.45);
+  --hero-shadow: 0 10px 26px rgba(29, 78, 216, 0.28);
+  --hero-ribbon-bg: rgba(59, 130, 246, 0.3);
+  --hero-ribbon-border: rgba(147, 197, 253, 0.65);
+  --hero-ribbon-text: #dbeafe;
+  --hero-dot: #60a5fa;
+  --nav-active-bg: rgba(59, 130, 246, 0.18);
+  --nav-active-border: rgba(96, 165, 250, 0.45);
+  --nav-active-text: #60a5fa;
+  --nav-active-sub: rgba(191, 219, 254, 0.78);
+  --nav-active-icon-bg: rgba(59, 130, 246, 0.22);
+  --nav-active-shadow: 0 2px 10px rgba(59, 130, 246, 0.16);
   --success: #10b981;
   --success-soft: rgba(16, 185, 129, 0.16);
   --warning: #f59e0b;
@@ -36,7 +58,25 @@
   --text-muted: #64748b;
   --accent: #2563eb;
   --accent-hover: #1d4ed8;
+  --accent-strong: #1d4ed8;
+  --accent-rgb: 37, 99, 235;
   --accent-soft: rgba(37, 99, 235, 0.1);
+  --accent-border: rgba(37, 99, 235, 0.36);
+  --accent-glow: 0 4px 14px rgba(37, 99, 235, 0.28);
+  --accent-gradient: linear-gradient(135deg, #2563eb 0%, #3b82f6 100%);
+  --hero-bg: linear-gradient(135deg, #172554 0%, #1e3a8a 55%, #2563eb 100%);
+  --hero-border: rgba(96, 165, 250, 0.45);
+  --hero-shadow: 0 10px 26px rgba(37, 99, 235, 0.22);
+  --hero-ribbon-bg: rgba(59, 130, 246, 0.3);
+  --hero-ribbon-border: rgba(147, 197, 253, 0.65);
+  --hero-ribbon-text: #dbeafe;
+  --hero-dot: #60a5fa;
+  --nav-active-bg: #2563eb;
+  --nav-active-border: #1d4ed8;
+  --nav-active-text: #ffffff;
+  --nav-active-sub: rgba(255, 255, 255, 0.84);
+  --nav-active-icon-bg: rgba(255, 255, 255, 0.16);
+  --nav-active-shadow: 0 4px 12px rgba(37, 99, 235, 0.28);
   --success: #059669;
   --success-soft: rgba(5, 150, 105, 0.12);
   --warning: #d97706;
@@ -48,6 +88,47 @@
 
 * {
   box-sizing: border-box;
+}
+
+/* Global Slim Rounded Scrollbars (Vertical & Horizontal) */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+
+::-webkit-scrollbar-button {
+  display: none;
+  width: 0;
+  height: 0;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(var(--accent-rgb), 0.28);
+  border-radius: 999px;
+  border: 1px solid transparent;
+  background-clip: content-box;
+  transition: background 0.15s ease;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(var(--accent-rgb), 0.52);
+  border: 1px solid transparent;
+  background-clip: content-box;
+}
+
+::-webkit-scrollbar-thumb:active {
+  background: rgba(var(--accent-rgb), 0.75);
+  border: 1px solid transparent;
+  background-clip: content-box;
+}
+
+::-webkit-scrollbar-corner {
+  background: transparent;
 }
 
 html,
@@ -145,14 +226,38 @@ body,
 }
 
 .nav-item.active {
-  background: var(--accent-soft);
-  border-color: rgba(59, 130, 246, 0.35);
-  color: var(--accent);
+  background: var(--nav-active-bg);
+  border-color: var(--nav-active-border);
+  color: var(--nav-active-text);
+  box-shadow: var(--nav-active-shadow);
+}
+
+.nav-item.active .nav-icon {
+  background: var(--nav-active-icon-bg);
+  border-radius: 7px;
+  width: 26px;
+  height: 26px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.nav-item.active .nav-sub {
+  color: var(--nav-active-sub);
+}
+
+.nav-item.active .nav-badge-count {
+  background: var(--nav-active-icon-bg);
+  color: var(--nav-active-text);
 }
 
 .nav-icon {
   font-size: 15px;
-  width: 20px;
+  width: 26px;
+  height: 26px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   text-align: center;
   flex-shrink: 0;
 }
@@ -183,7 +288,7 @@ body,
   font-weight: 700;
   padding: 2px 6px;
   border-radius: 999px;
-  background: linear-gradient(135deg, #3b82f6, #06b6d4);
+  background: var(--accent-gradient);
   color: #fff;
 }
 
@@ -202,6 +307,95 @@ body,
   display: flex;
   flex-direction: column;
   gap: 8px;
+}
+
+/* Theme Color Swatches (below update button, above user card) */
+.theme-palette-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 6px 10px;
+  border-radius: 10px;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+}
+
+.theme-palette-label {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+
+.theme-palette-dots {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+
+.theme-dot-btn {
+  position: relative;
+  width: 22px;
+  height: 22px;
+  padding: 0;
+  border-radius: 50%;
+  border: 2px solid transparent;
+  background: var(--swatch-color);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.28);
+}
+
+.theme-dot-btn:hover {
+  transform: scale(1.14);
+  box-shadow: 0 0 0 3px var(--accent-soft), inset 0 0 0 1px rgba(255, 255, 255, 0.35);
+}
+
+.theme-dot-btn.active {
+  border-color: var(--bg-elevated);
+  box-shadow: 0 0 0 2px var(--swatch-color), 0 3px 8px rgba(0, 0, 0, 0.25);
+  transform: scale(1.08);
+}
+
+.theme-dot-btn.active::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #ffffff;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.35);
+}
+
+.theme-dot-btn::after {
+  content: attr(data-tooltip);
+  position: absolute;
+  bottom: calc(100% + 8px);
+  left: 50%;
+  transform: translateX(-50%) translateY(4px);
+  padding: 4px 8px;
+  border-radius: 6px;
+  background: #0f172a;
+  color: #ffffff;
+  font-size: 11px;
+  font-weight: 600;
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.15s ease, transform 0.15s ease, visibility 0.15s ease;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+  z-index: 40;
+}
+
+.theme-dot-btn:hover::after,
+.theme-dot-btn:focus-visible::after {
+  opacity: 1;
+  visibility: visible;
+  transform: translateX(-50%) translateY(0);
 }
 
 .user-card {

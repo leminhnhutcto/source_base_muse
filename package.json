@@ -5,13 +5,14 @@
   "description": "Mega Tool Muse — Nền tảng tự động hóa tạo Video AI, Video Đồng Nhất, Ảnh AI, Clone Giọng Nói và Xây Kênh TikTok",
   "main": "dist-backend/main.js",
   "scripts": {
+    "clean:backend": "node -e \"require('fs').rmSync('dist-backend', { recursive: true, force: true })\"",
     "copy:core": "node scripts/copy-core.js",
     "dev:frontend": "vite --config frontend/vite.config.ts",
     "dev:backend": "node scripts/copy-core.js && tsc -p backend/tsconfig.json --watch",
     "dev:electron": "node scripts/dev-electron.js",
     "serve": "concurrently -k \"npm run dev:frontend\" \"npm run dev:backend\" \"npm run dev:electron\"",
     "build:frontend": "vite build --config frontend/vite.config.ts",
-    "build:backend": "tsc -p backend/tsconfig.json && node scripts/copy-core.js",
+    "build:backend": "npm run clean:backend && tsc -p backend/tsconfig.json && node scripts/copy-core.js",
     "obfuscate:backend": "node scripts/obfuscate-backend.js",
     "compile:bytecode": "node scripts/compile-bytecode.js",
     "build:dev": "npm run build:frontend && npm run build:backend",
@@ -61,6 +62,7 @@
       "!**/.env.*"
     ],
     "asar": true,
+    "disableSanityCheckAsar": true,
     "asarUnpack": [
       "tools/**/*",
       "extension/**/*",

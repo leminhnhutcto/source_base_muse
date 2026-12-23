@@ -87,7 +87,11 @@ export class MenuService {
       rawType === "1" ||
       String(rawType || "").trim().toLowerCase() === "custom";
 
-    const sortVal = Number(attrs.sort ?? attrs.sort_order ?? 0);
+    const rawSortOrder = attrs.sort_order ?? attrs.sort;
+    const sortVal = rawSortOrder === null || rawSortOrder === undefined || rawSortOrder === ""
+      ? Number.MAX_SAFE_INTEGER
+      : Number(rawSortOrder);
+    const normalizedSort = Number.isFinite(sortVal) ? sortVal : Number.MAX_SAFE_INTEGER;
 
     const item: AppMenuItem = {
       id: raw.id ?? menuCode,
@@ -95,7 +99,8 @@ export class MenuService {
       name: String(attrs.name || menuCode),
       menu_code: menuCode,
       type: isCustom ? "Custom" : "Default",
-      sort: Number.isFinite(sortVal) ? sortVal : 0,
+      sort_order: normalizedSort,
+      sort: normalizedSort,
       icon: typeof attrs.icon === "string" ? attrs.icon : undefined,
       isNew: Boolean(attrs.isNew ?? attrs.is_new),
       subText:
@@ -122,7 +127,7 @@ export class MenuService {
     });
 
     return filtered.sort((a, b) => {
-      if (a.sort !== b.sort) return a.sort - b.sort;
+      if (a.sort_order !== b.sort_order) return a.sort_order - b.sort_order;
       return String(a.id).localeCompare(String(b.id), undefined, { numeric: true });
     });
   }
@@ -136,7 +141,7 @@ export class MenuService {
       `${env.strapiUrl}/api/menus` +
       `?filters[app][app_code][$eq]=${encodeURIComponent(env.appCode)}` +
       `&populate[0]=app&populate[1]=packages` +
-      `&sort[0]=sort:asc&sort[1]=id:asc` +
+      `&sort[0]=sort_order:asc&sort[1]=id:asc` +
       `&pagination[pageSize]=100`;
 
     const headers: Record<string, string> = {

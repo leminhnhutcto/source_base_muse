@@ -41,6 +41,7 @@ export interface AppMenuItem {
   name: string;
   menu_code: string;
   type: "Default" | "Custom";
+  sort_order: number;
   sort: number;
   icon?: string;
   isNew?: boolean;
